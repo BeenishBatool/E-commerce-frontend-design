@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <style>
+        /* Custom Styles for Fonts and Spacing */
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header Styling */
+        .main-header {
+            background-color: #fff;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .header-actions .search-bar input {
+            border: 1px solid #ccc;
+            border-right: none;
+            padding: 8px 10px;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .header-actions .search-bar button {
+            border-radius: 0 5px 5px 0;
+            background-color: #1A4B3A;
+            color: #fff;
+            border: 1px solid #1A4B3A;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        
+        /* Footer Styling */
+        .main-footer {
+            background-color: #333;
+            color: #fff;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-links-section h5 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links-section ul li a {
+            color: #ccc;
+        }
+        
+        .footer-links-section ul li a:hover {
+            color: #FF00FF; /* Magenta hover effect */
+        }
+
+        .copyright {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+        }
+
+        /* Page Content Styling */
+        .page-content {
+            display: none; /* Hide all pages by default */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page-content.active {
+            display: block; /* Show only the active page */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(26,75,58,0.5), rgba(26,75,58,0.5)), url('https://placehold.co/1200x500/1A4B3A/ffffff?text=E-Commerce+Hero+Banner') no-repeat center center/cover;
+            color: #fff;
+            padding: 100px 0;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        .hero-section p {
+            font-size: 1.25rem;
+        }
+
+        .card-img-top {
+            border-radius: 10px;
+        }
+
+        .product-card-hover:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .btn-primary, .btn-primary:hover, .btn-primary:active, .btn-primary:visited, .btn-primary:focus {
+            background-color: #1A4B3A !important;
+            border-color: #1A4B3A !important;
+        }
+
+        .btn-outline-primary {
+            color: #1A4B3A !important;
+            border-color: #1A4B3A !important;
+        }
+
+        .btn-outline-primary:hover, .btn-outline-primary:active, .btn-outline-primary:visited, .btn-outline-primary:focus {
+            background-color: #1A4B3A !important;
+            color: #fff !important;
+        }
+
+        #contact a {
+            color: #1A4B3A !important;
+        }
+
+        .form-card {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="logo">
+                    <a href="#home" class="text-decoration-none text-dark">
+                        <h1>Your Logo</h1>
+                    </a>
+                </div>
+                <nav class="d-none d-lg-block">
+                    <ul class="nav">
+                        <li class="nav-item"><a class="nav-link text-dark" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#products">Products</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#about">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#contact">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#dashboard/investor">Investor Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#dashboard/entrepreneur">Entrepreneur Dashboard</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions d-flex align-items-center">
+                    <form onsubmit="return false;" class="search-bar me-3 d-flex">
+                        <input type="text" class="form-control" placeholder="Search...">
+                        <button class="btn btn-primary" type="submit">Search</button>
+                    </form>
+                    <a href="#login" class="text-dark me-3" id="authLink">Sign In</a>
+                    <a href="#" class="text-dark fs-4">🛒</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <section id="home" class="page-content">
+            <div class="hero-section text-center p-5">
+                <h1>Discover Our Latest Collection</h1>
+                <p class="lead">Shop the best products at unbeatable prices.</p>
+                <a href="#products" class="btn btn-light btn-lg mt-3">Shop Now</a>
+            </div>
+
+            <h2 class="text-center my-4">Featured Products</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="card h-100 shadow-sm product-card-hover">
+                        <a href="#product-details"><img src="https://placehold.co/600x400" class="card-img-top" alt="Product Image 1"></a>
+                        <div class="card-body">
+                            <h5 class="card-title">Product Name 1</h5>
+                            <p class="card-text">$59.99</p>
+                            <a href="#" class="btn btn-primary">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 shadow-sm product-card-hover">
+                        <a href="#product-details"><img src="https://placehold.co/600x400" class="card-img-top" alt="Product Image 2"></a>
+                        <div class="card-body">
+                            <h5 class="card-title">Product Name 2</h5>
+                            <p class="card-text">$75.50</p>
+                            <a href="#" class="btn btn-primary">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 shadow-sm product-card-hover">
+                        <a href="#product-details"><img src="https://placehold.co/600x400" class="card-img-top" alt="Product Image 3"></a>
+                        <div class="card-body">
+                            <h5 class="card-title">Product Name 3</h5>
+                            <p class="card-text">$120.00</p>
+                            <a href="#" class="btn btn-primary">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="page-content">
+            <h2 class="text-center my-4">All Products</h2>
+            <div class="row row-cols-1 row-cols-md-4 g-4">
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <a href="#product-details"><img src="https://placehold.co/600x400" class="card-img-top" alt="Product Image 1"></a>
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Product 1</h5>
+                            <p class="card-text">$25.00</p>
+                            <a href="#" class="btn btn-primary w-100">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <a href="#product-details"><img src="https://placehold.co/600x400" class="card-img-top" alt="Product Image 2"></a>
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Product 2</h5>
+                            <p class="card-text">$30.50</p>
+                            <a href="#" class="btn btn-primary w-100">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <a href="#product-details"><img src="https://placehold.co/600x400" class="card-img-top" alt="Product Image 3"></a>
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Product 3</h5>
+                            <p class="card-text">$45.00</p>
+                            <a href="#" class="btn btn-primary w-100">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <a href="#product-details"><img src="https://placehold.co/600x400" class="card-img-top" alt="Product Image 4"></a>
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Product 4</h5>
+                            <p class="card-text">$65.00</p>
+                            <a href="#" class="btn btn-primary w-100">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            <div class="text-center my-4">
+                <button class="btn btn-outline-primary px-5">Load More Products</button>
+            </div>
+        </section>
+        
+        <section id="product-details" class="page-content">
+            <h2 class="text-center my-4">Product Details</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <img src="https://placehold.co/800x600/1A4B3A/ffffff?text=Product+Image" class="img-fluid rounded-lg shadow-sm" alt="Product Image">
+                </div>
+                <div class="col-md-6">
+                    <h3>Premium Item Pro</h3>
+                    <p class="lead">$150.00</p>
+                    <p>
+                        This is a detailed description of the premium product. It's crafted with high-quality materials and designed for durability and style. Perfect for everyday use or special occasions, it's a must-have item that blends functionality with a modern aesthetic.
+                    </p>
+                    
+                    <div class="mb-3">
+                        <label for="productSize" class="form-label">Size</label>
+                        <select id="productSize" class="form-select w-50">
+                            <option selected>Select Size</option>
+                            <option value="s">Small</option>
+                            <option value="m">Medium</option>
+                            <option value="l">Large</option>
+                            <option value="xl">Extra Large</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg w-100">Add to Cart</button>
+                </div>
+            </div>
+            
+            <hr class="my-5">
+            
+            <h3 class="my-4">Customer Reviews</h3>
+            <div class="card shadow-sm p-4 mb-3">
+                <p><strong>Reviewer Name</strong> - <i>4/5 Stars</i></p>
+                <p>
+                    "Great product! The quality is excellent and it arrived quickly. I would definitely recommend this to a friend."
+                </p>
+            </div>
+            <div class="card shadow-sm p-4 mb-3">
+                <p><strong>Another Customer</strong> - <i>5/5 Stars</i></p>
+                <p>
+                    "Exceeded my expectations! The details are fantastic and it feels very premium. A perfect purchase."
+                </p>
+            </div>
+
+            <div class="text-center my-4">
+                <a href="#products" class="btn btn-outline-primary px-5">Back to Products</a>
+            </div>
+            
+        </section>
+
+        <section id="login" class="page-content active">
+            <h2 class="text-center my-4">Sign In</h2>
+            <div class="card form-card shadow-sm p-4">
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="loginEmail" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="loginPassword" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+                    </div>
+                </form>
+                <p class="text-center mt-3">
+                    Don't have an account? <a href="#signup" class="text-decoration-none">Sign Up</a>
+                </p>
+            </div>
+        </section>
+
+        <section id="signup" class="page-content">
+            <h2 class="text-center my-4">Sign Up</h2>
+            <div class="card form-card shadow-sm p-4">
+                <form id="signupForm">
+                    <div class="mb-3">
+                        <label for="signupEmail" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="signupEmail" placeholder="name@example.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="signupPassword" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="signupPassword" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirmPassword" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">Sign Up</button>
+                    </div>
+                </form>
+                <p class="text-center mt-3">
+                    Already have an account? <a href="#login" class="text-decoration-none">Sign In</a>
+                </p>
+            </div>
+        </section>
+
+        <section id="about" class="page-content">
+            <h2 class="text-center my-4">About Us</h2>
+            <p class="lead text-center">
+                At Your E-Commerce Store, we are a passionate team dedicated to delivering high-quality products and an exceptional shopping experience. Our mission is to provide innovative solutions and a seamless interface for our customers.
+            </p>
+            <div class="row justify-content-center my-5">
+                <div class="col-md-8">
+                    <div class="card shadow-lg p-4">
+                        <h4 class="card-title text-center mb-3">Meet Our Team Member</h4>
+                        <div class="card-body">
+                            <p class="card-text">
+                                As a computer science student, I have hands-on experience in C#, C++, HTML, and Python. I enjoy building reliable desktop and web applications and am passionate about writing clear, testable code. My focus is on turning a design into a responsive and user-friendly front-end interface. I am actively learning industry best practices and love contributing to team projects to achieve our shared goals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page-content">
+            <h2 class="text-center my-4">Contact Us</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow-sm p-4">
+                        <form>
+                            <div class="mb-3">
+                                <label for="contactName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="contactName" placeholder="Enter your name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactEmail" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="contactEmail" placeholder="name@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactSubject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="contactSubject" placeholder="Enter a subject">
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactMessage" class="form-label">Message</label>
+                                <textarea class="form-control" id="contactMessage" rows="5" placeholder="Your message..."></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary px-5">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="my-4 text-center">
+                        <p class="fw-bold">Our Location:</p>
+                        <p>123 E-Commerce Blvd, Suite 100<br>Rawalpindi, Punjab, Pakistan</p>
+                        <p class="fw-bold">Email: <a href="mailto:info@yourecom.com">info@yourecom.com</a></p>
+                        <p class="fw-bold">Phone: <a href="tel:+923001234567">+92 300 1234567</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="dashboard/investor" class="page-content">
+            <h2 class="text-center my-4">Investor Dashboard</h2>
+            <div class="card shadow-sm p-4">
+                <p>Welcome to your investor dashboard. Here you can view investment opportunities, track your portfolio, and manage your account.</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Current Portfolio Value:</strong> $500,000</li>
+                    <li class="list-group-item"><strong>Recent Investments:</strong>
+                        <ul class="mt-2">
+                            <li><a href="#profile/entrepreneur/123">Project Alpha</a> - $100,000</li>
+                            <li><a href="#profile/entrepreneur/456">Startup Beta</a> - $75,000</li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="text-center mt-4">
+                    <a href="#products" class="btn btn-outline-primary">Browse Startups</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard/entrepreneur" class="page-content">
+            <h2 class="text-center my-4">Entrepreneur Dashboard</h2>
+            <div class="card shadow-sm p-4">
+                <p>Welcome to your entrepreneur dashboard. Here you can manage your projects, track funding status, and connect with investors.</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Project:</strong> Project Omega</li>
+                    <li class="list-group-item"><strong>Funding Goal:</strong> $500,000</li>
+                    <li class="list-group-item"><strong>Funding Raised:</strong> $250,000</li>
+                </ul>
+                <div class="text-center mt-4">
+                    <a href="#profile/entrepreneur/789" class="btn btn-primary">View My Profile</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile/investor" class="page-content">
+            <h2 class="text-center my-4">Investor Profile</h2>
+            <div class="card shadow-sm p-4">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <img src="https://placehold.co/300x300/1A4B3A/ffffff?text=Investor+Profile" class="img-fluid rounded-circle" alt="Investor Profile Picture">
+                    </div>
+                    <div class="col-md-8">
+                        <h4>Investor's Name</h4>
+                        <p class="text-muted">Passionate about tech startups and sustainable businesses.</p>
+                        <hr>
+                        <h6>Investment Interests:</h6>
+                        <span class="badge bg-secondary me-2">Fintech</span>
+                        <span class="badge bg-secondary me-2">AI</span>
+                        <span class="badge bg-secondary">Green Energy</span>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="#" class="btn btn-outline-primary">Connect with this Investor</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile/entrepreneur" class="page-content">
+            <h2 class="text-center my-4">Entrepreneur Profile</h2>
+            <div class="card shadow-sm p-4">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <img src="https://placehold.co/300x300/1A4B3A/ffffff?text=Entrepreneur+Profile" class="img-fluid rounded-circle" alt="Entrepreneur Profile Picture">
+                    </div>
+                    <div class="col-md-8">
+                        <h4>Entrepreneur's Name</h4>
+                        <p class="text-muted">Founder of a promising new e-commerce platform.</p>
+                        <hr>
+                        <h6>Seeking Investment For:</h6>
+                        <span class="badge bg-secondary me-2">E-commerce</span>
+                        <span class="badge bg-secondary me-2">Mobile App</span>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="#" class="btn btn-outline-primary">Pitch this Entrepreneur</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container text-center text-md-start">
+            <div class="row">
+                <div class="col-md-4 col-lg-3 mx-auto mb-4 footer-links-section">
+                    <h5 class="fw-bold mb-3">Customer Service</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none">Help & FAQs</a></li>
+                        <li><a href="#" class="text-decoration-none">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-decoration-none">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-3 mx-auto mb-4 footer-links-section">
+                    <h5 class="fw-bold mb-3">Company</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-decoration-none">Careers</a></li>
+                        <li><a href="#" class="text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-3 mx-auto mb-4 footer-links-section">
+                    <h5 class="fw-bold mb-3">Follow Us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none">Facebook</a></li>
+                        <li><a href="#" class="text-decoration-none">Instagram</a></li>
+                        <li><a href="#" class="text-decoration-none">Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright text-center text-white-50">
+            <p>&copy; 2024 Your E-Commerce Store. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        // JavaScript for handling page navigation and form submissions
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('nav a, .header-actions a, .page-content a');
+            const pageSections = document.querySelectorAll('.page-content');
+            const authLink = document.getElementById('authLink');
+
+            // Simulate login state
+            let isLoggedIn = false;
+
+            // Function to update the UI based on login status
+            const updateUI = () => {
+                if (isLoggedIn) {
+                    authLink.textContent = 'Sign Out';
+                    authLink.href = '#logout';
+                } else {
+                    authLink.textContent = 'Sign In';
+                    authLink.href = '#login';
+                }
+            };
+
+            // Function to show the selected page and hide others
+            const showPage = (pageId) => {
+                if (!isLoggedIn && pageId !== '#login' && pageId !== '#signup') {
+                    // Redirect to login if not authenticated
+                    pageId = '#login';
+                }
+
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Handle dynamic profile routes
+                const investorProfileRegex = /^#profile\/investor\/.+/;
+                const entrepreneurProfileRegex = /^#profile\/entrepreneur\/.+/;
+
+                if (investorProfileRegex.test(pageId)) {
+                    const activePage = document.querySelector('#profile\\/investor');
+                    if (activePage) activePage.classList.add('active');
+                } else if (entrepreneurProfileRegex.test(pageId)) {
+                    const activePage = document.querySelector('#profile\\/entrepreneur');
+                    if (activePage) activePage.classList.add('active');
+                } else {
+                    const activePage = document.querySelector(pageId);
+                    if (activePage) activePage.classList.add('active');
+                }
+            };
+
+            // Add click event listeners to navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    const href = event.target.getAttribute('href');
+                    
+                    if (href === '#logout') {
+                        isLoggedIn = false;
+                        updateUI();
+                        history.pushState(null, '', '#login');
+                        showPage('#login');
+                        return;
+                    }
+
+                    // Prevent navigation for profile links which are handled by the showPage function
+                    const investorProfileRegex = /^#profile\/investor\/.+/;
+                    const entrepreneurProfileRegex = /^#profile\/entrepreneur\/.+/;
+
+                    if (!isLoggedIn && href !== '#login' && href !== '#signup') {
+                        event.preventDefault();
+                        history.pushState(null, '', '#login');
+                        showPage('#login');
+                    } else if (href !== '#' && !investorProfileRegex.test(href) && !entrepreneurProfileRegex.test(href)) {
+                        event.preventDefault(); 
+                        history.pushState(null, '', href);
+                        showPage(href);
+                    }
+                });
+            });
+
+            // Handle initial page load based on URL hash
+            const initialHash = window.location.hash;
+            if (initialHash === '#signup') {
+                showPage('#signup');
+            } else if (initialHash === '#home' || initialHash === '' && isLoggedIn) {
+                showPage('#home');
+            } else {
+                showPage('#login');
+            }
+            updateUI();
+
+            // Handle back/forward button events
+            window.addEventListener('popstate', () => {
+                const currentHash = window.location.hash || '#login';
+                showPage(currentHash);
+            });
+
+            // Handle Login Form Submission
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    console.log('Login form submitted!');
+                    const email = document.getElementById('loginEmail').value;
+                    const password = document.getElementById('loginPassword').value;
+                    // Simulate successful login
+                    isLoggedIn = true;
+                    updateUI();
+                    history.pushState(null, '', '#home');
+                    showPage('#home');
+                });
+            }
+
+            // Handle Sign Up Form Submission
+            const signupForm = document.getElementById('signupForm');
+            if (signupForm) {
+                signupForm.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    console.log('Sign Up form submitted!');
+                    const email = document.getElementById('signupEmail').value;
+                    const password = document.getElementById('signupPassword').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+                    if (password !== confirmPassword) {
+                        console.error('Passwords do not match!');
+                    } else {
+                        // Simulate successful sign-up
+                        isLoggedIn = true;
+                        updateUI();
+                        history.pushState(null, '', '#home');
+                        showPage('#home');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
